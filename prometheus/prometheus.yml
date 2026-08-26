@@ -1,0 +1,14 @@
+global:
+  scrape_interval: 1m
+  evaluation_interval: 1m
+
+scrape_configs:
+  - job_name: "skupper-cve-exporter"
+    static_configs:
+      - targets: ["exporter:9090"]
+    metrics_path: /metrics
+    scheme: http
+
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]

@@ -1,0 +1,20 @@
+# Environment / secrets
+.env
+*.env
+
+# Go build artifacts
+exporter/skupper-cve-exporter
+exporter/*.test
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Grafana local data
+grafana/data/
