@@ -14,7 +14,7 @@ down: ## Stop all services
 build: ## Rebuild the exporter image only
 	docker compose build exporter
 
-scan: ## Trigger an on-demand CVE scan
+scan: ## Trigger an extra CVE scan outside the daily schedule
 	@echo "Triggering scan..."
 	@curl -sf -X POST $(EXPORTER_URL)/scan \
 		&& echo "Scan started (202 Accepted)" \

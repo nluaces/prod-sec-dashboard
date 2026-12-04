@@ -28,9 +28,25 @@ var (
 	cveInfoVec = prometheus.NewGaugeVec(
 		prometheus.GaugeOpts{
 			Name: "skupper_cve_info",
-			Help: "Individual CVE details for a Skupper image (value is always 1).",
+			Help: "Individual CVE details for a Skupper image (value is always 1). tag_sort and severity_rank are helper labels used only to order dashboard tables.",
 		},
-		[]string{"registry", "image", "tag", "cve_id", "severity", "package"},
+		[]string{"registry", "image", "tag", "cve_id", "severity", "package", "tag_sort", "severity_rank"},
+	)
+
+	imageLatestVec = prometheus.NewGaugeVec(
+		prometheus.GaugeOpts{
+			Name: "skupper_image_latest",
+			Help: "Marks the highest scanned release tag of each image in each registry (value is always 1).",
+		},
+		[]string{"registry", "image", "tag"},
+	)
+
+	imageHealthVec = prometheus.NewGaugeVec(
+		prometheus.GaugeOpts{
+			Name: "skupper_image_health_grade",
+			Help: "Red Hat Container Health Index grade of a catalog image: A=1, B=2, C=3, D=4, E=5, F=6; 0 if unknown.",
+		},
+		[]string{"registry", "image", "tag"},
 	)
 
 	imageLastScanVec = prometheus.NewGaugeVec(
@@ -43,7 +59,7 @@ var (
 )
 
 func init() {
-	prometheus.MustRegister(cveTotalVec, cveInfoVec, imageLastScanVec)
+	prometheus.MustRegister(cveTotalVec, cveInfoVec, imageLastScanVec, imageLatestVec, imageHealthVec)
 }
 
 // ---------------------------------------------------------------------------
@@ -55,7 +71,7 @@ func normalizeSeverity(s string) string {
 	switch strings.ToLower(s) {
 	case "critical":
 		return "Critical"
-	case "high":
+	case "high", "important": // Red Hat advisories call High "Important"
 		return "High"
 	case "medium", "moderate":
 		return "Medium"
@@ -77,6 +93,9 @@ func totalCVEs(counts map[string]float64) float64 {
 // ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
+
+// scanInterval is how often collection runs after the initial start-up scan.
+const scanInterval = 24 * time.Hour
 
 func main() {
 	// Structured JSON logging.
@@ -121,7 +140,23 @@ func main() {
 		}()
 	})
 
-	slog.Info("exporter starting", "addr", listenAddr, "mode", "on-demand")
+	// Scan once at start-up, then once every 24 hours. Runs in the background so
+	// the HTTP server (and /metrics) is available immediately.
+	go func() {
+		scheduledScan := func() {
+			scanMu.Lock()
+			defer scanMu.Unlock()
+			runCollection(quay, rhCatalog, quayImages, rhImages)
+		}
+		scheduledScan()
+		ticker := time.NewTicker(scanInterval)
+		defer ticker.Stop()
+		for range ticker.C {
+			scheduledScan()
+		}
+	}()
+
+	slog.Info("exporter starting", "addr", listenAddr, "mode", "scheduled", "interval", scanInterval.String())
 	server := &http.Server{
 		Addr:        listenAddr,
 		Handler:     mux,
@@ -139,8 +174,10 @@ func main() {
 
 func runCollection(quay *quayClient, rh *rhCatalogClient, quayImages, rhImages []string) {
 	slog.Info("starting collection cycle")
+	series.begin()
 	collectQuayMetrics(quay, quayImages)
 	collectRHCatalogMetrics(rh, rhImages)
+	series.sweep()
 	slog.Info("collection cycle complete")
 }
 

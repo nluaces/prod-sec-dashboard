@@ -22,14 +22,11 @@ cp .env.example .env
 
 # 2. (Optional) add API tokens to .env for higher rate limits — see Configuration below
 
-# 3. Start all services
+# 3. Start all services (the exporter runs its first scan automatically)
 make up
-
-# 4. Trigger the first scan
-make scan
 ```
 
-The scan runs in the background. Check progress in the exporter logs:
+The exporter scans at start-up and then once every 24 hours. Scans run in the background. Check progress in the exporter logs:
 
 ```bash
 make logs
@@ -47,9 +44,11 @@ Open Grafana → **Dashboards → Skupper → Skupper CVE Dashboard**.
 
 > Change the Grafana admin password after first login via **Profile → Change password**.
 
-## Triggering a scan
+## Scan schedule
 
-Scans run **on demand only** — nothing happens automatically. Trigger one with:
+The exporter scans once at start-up and then once every 24 hours. The metrics endpoint is available immediately; metrics appear once the first scan finishes.
+
+To trigger an extra scan manually:
 
 ```bash
 curl -X POST http://127.0.0.1:9090/scan
@@ -57,7 +56,9 @@ curl -X POST http://127.0.0.1:9090/scan
 # returns 409 Conflict if a scan is already in progress
 ```
 
-After the scan completes, Prometheus will pick up the new metrics on its next scrape (every 30 minutes by default), and Grafana will reflect them immediately via live queries.
+A scheduled scan that comes due while a manual scan is running waits for it to finish, then runs.
+
+After a scan completes, Prometheus will pick up the new metrics on its next scrape (every minute by default), and Grafana will reflect them immediately via live queries.
 
 To force Prometheus to scrape right away, go to **Prometheus → Status → Targets** and click **Refresh**.
 
@@ -93,8 +94,10 @@ By default the following images are monitored under `quay.io/skupper`:
 | Metric | Labels | Description |
 |--------|--------|-------------|
 | `skupper_cve_total` | `registry`, `image`, `tag`, `severity` | CVE count per severity level |
-| `skupper_cve_info` | `registry`, `image`, `tag`, `cve_id`, `severity`, `package` | One series per CVE (value = 1) |
+| `skupper_cve_info` | `registry`, `image`, `tag`, `cve_id`, `severity`, `package`, `tag_sort`, `severity_rank` | One series per CVE (value = 1). `tag_sort` and `severity_rank` are helper labels the dashboard uses to order tables (highest tag first, then Critical > High > Unknown > Medium > Low) |
 | `skupper_image_last_scan_timestamp_seconds` | `registry`, `image`, `tag` | Unix timestamp of the last successful scan |
+| `skupper_image_latest` | `registry`, `image`, `tag` | Marks the highest release tag of each image in each registry (value = 1); the dashboard overview uses the quay.io ones |
+| `skupper_image_health_grade` | `registry`, `image`, `tag` | Red Hat Container Health Index grade of a catalog image: A=1 … F=6, 0 if unknown (downstream only) |
 
 Example PromQL queries:
 
@@ -116,7 +119,7 @@ skupper_image_last_scan_timestamp_seconds
 | `make up`    | Build and start all services in the background       |
 | `make down`  | Stop all services                                    |
 | `make build` | Rebuild the exporter image only                      |
-| `make scan`  | Trigger an on-demand CVE scan                        |
+| `make scan`  | Trigger an extra CVE scan outside the daily schedule |
 | `make logs`  | Follow exporter container logs                       |
 | `make deps`  | Upgrade all Go dependencies to latest + `go mod tidy`|
 

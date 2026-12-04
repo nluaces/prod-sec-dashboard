@@ -1,9 +1,16 @@
 {
   "__inputs": [],
   "__requires": [
-    { "type": "datasource", "id": "prometheus", "name": "Prometheus", "version": "1.0.0" }
+    {
+      "type": "datasource",
+      "id": "prometheus",
+      "name": "Prometheus",
+      "version": "1.0.0"
+    }
   ],
-  "annotations": { "list": [] },
+  "annotations": {
+    "list": []
+  },
   "description": "CVE monitoring for Skupper upstream (quay.io) and downstream (catalog.redhat.com) images",
   "editable": true,
   "fiscalYearStartMonth": 0,
@@ -13,319 +20,3210 @@
   "panels": [
     {
       "collapsed": false,
-      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 },
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
       "id": 100,
-      "title": "Overview",
+      "title": "Upstream Overview (latest tags)",
       "type": "row"
     },
     {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "yellow", "value": 1 }, { "color": "red", "value": 10 }] } }, "overrides": [] },
-      "gridPos": { "h": 4, "w": 5, "x": 0, "y": 1 },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 10
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 0,
+        "y": 1
+      },
       "id": 1,
-      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "orientation": "auto", "textMode": "auto", "colorMode": "background" },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "background"
+      },
       "title": "Critical CVEs",
       "type": "stat",
-      "targets": [{ "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" }, "expr": "sum(skupper_cve_total{severity=\"Critical\",tag=~\"$tag\"}) or vector(0)", "legendFormat": "Critical", "refId": "A" }]
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "count(count by (cve_id)(skupper_cve_info{registry=\"quay.io\",severity=\"Critical\"} and on(registry,image,tag) skupper_image_latest{registry=\"quay.io\"})) or vector(0)",
+          "legendFormat": "Critical",
+          "refId": "A"
+        }
+      ],
+      "description": "Unique Critical CVE IDs across the highest upstream tag of every image (a CVE affecting several images or packages counts once)."
     },
     {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "orange", "value": 1 }, { "color": "red", "value": 20 }] } }, "overrides": [] },
-      "gridPos": { "h": 4, "w": 5, "x": 5, "y": 1 },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 20
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 5,
+        "y": 1
+      },
       "id": 2,
-      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "orientation": "auto", "textMode": "auto", "colorMode": "background" },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "background"
+      },
       "title": "High CVEs",
       "type": "stat",
-      "targets": [{ "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" }, "expr": "sum(skupper_cve_total{severity=\"High\",tag=~\"$tag\"}) or vector(0)", "legendFormat": "High", "refId": "A" }]
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "count(count by (cve_id)(skupper_cve_info{registry=\"quay.io\",severity=\"High\"} and on(registry,image,tag) skupper_image_latest{registry=\"quay.io\"})) or vector(0)",
+          "legendFormat": "High",
+          "refId": "A"
+        }
+      ],
+      "description": "Unique High CVE IDs across the highest upstream tag of every image (a CVE affecting several images or packages counts once)."
     },
     {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "yellow", "value": 1 }] } }, "overrides": [] },
-      "gridPos": { "h": 4, "w": 5, "x": 10, "y": 1 },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 10,
+        "y": 1
+      },
       "id": 3,
-      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "orientation": "auto", "textMode": "auto", "colorMode": "background" },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "background"
+      },
       "title": "Medium CVEs",
       "type": "stat",
-      "targets": [{ "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" }, "expr": "sum(skupper_cve_total{severity=\"Medium\",tag=~\"$tag\"}) or vector(0)", "legendFormat": "Medium", "refId": "A" }]
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "count(count by (cve_id)(skupper_cve_info{registry=\"quay.io\",severity=\"Medium\"} and on(registry,image,tag) skupper_image_latest{registry=\"quay.io\"})) or vector(0)",
+          "legendFormat": "Medium",
+          "refId": "A"
+        }
+      ],
+      "description": "Unique Medium CVE IDs across the highest upstream tag of every image (a CVE affecting several images or packages counts once)."
     },
     {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] } }, "overrides": [] },
-      "gridPos": { "h": 4, "w": 5, "x": 15, "y": 1 },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 15,
+        "y": 1
+      },
       "id": 4,
-      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "orientation": "auto", "textMode": "auto", "colorMode": "background" },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "background"
+      },
       "title": "Low CVEs",
       "type": "stat",
-      "targets": [{ "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" }, "expr": "sum(skupper_cve_total{severity=\"Low\",tag=~\"$tag\"}) or vector(0)", "legendFormat": "Low", "refId": "A" }]
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "count(count by (cve_id)(skupper_cve_info{registry=\"quay.io\",severity=\"Low\"} and on(registry,image,tag) skupper_image_latest{registry=\"quay.io\"})) or vector(0)",
+          "legendFormat": "Low",
+          "refId": "A"
+        }
+      ],
+      "description": "Unique Low CVE IDs across the highest upstream tag of every image (a CVE affecting several images or packages counts once)."
     },
     {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "blue", "value": 1 }] } }, "overrides": [] },
-      "gridPos": { "h": 4, "w": 4, "x": 20, "y": 1 },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "blue",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 1
+      },
       "id": 9,
-      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "orientation": "auto", "textMode": "auto", "colorMode": "background" },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "background"
+      },
       "title": "Unknown CVEs",
       "type": "stat",
-      "targets": [{ "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" }, "expr": "sum(skupper_cve_total{severity=\"Unknown\",tag=~\"$tag\"}) or vector(0)", "legendFormat": "Unknown", "refId": "A" }]
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "count(count by (cve_id)(skupper_cve_info{registry=\"quay.io\",severity=\"Unknown\"} and on(registry,image,tag) skupper_image_latest{registry=\"quay.io\"})) or vector(0)",
+          "legendFormat": "Unknown",
+          "refId": "A"
+        }
+      ],
+      "description": "Unique Unknown CVE IDs across the highest upstream tag of every image (a CVE affecting several images or packages counts once)."
     },
-
     {
       "collapsed": false,
-      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 5 },
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 5
+      },
+      "id": 150,
+      "title": "Downstream Overview (latest tags)",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "id": 151,
+      "type": "stat",
+      "title": "skupper-router",
+      "description": "Red Hat Container Health Index grade (A best, F worst) of the highest downstream tag.",
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 6
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "orientation": "auto",
+        "textMode": "value_and_name",
+        "colorMode": "background",
+        "graphMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "N/A",
+                  "color": "text",
+                  "index": 0
+                },
+                "1": {
+                  "text": "A",
+                  "color": "green",
+                  "index": 1
+                },
+                "2": {
+                  "text": "B",
+                  "color": "green",
+                  "index": 2
+                },
+                "3": {
+                  "text": "C",
+                  "color": "yellow",
+                  "index": 3
+                },
+                "4": {
+                  "text": "D",
+                  "color": "orange",
+                  "index": 4
+                },
+                "5": {
+                  "text": "E",
+                  "color": "red",
+                  "index": 5
+                },
+                "6": {
+                  "text": "F",
+                  "color": "red",
+                  "index": 6
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-router-rhel9\"} and on(registry,image,tag) skupper_image_latest{registry=\"catalog.redhat.com\"}",
+          "legendFormat": "{{tag}}",
+          "refId": "A",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "id": 152,
+      "type": "stat",
+      "title": "controller",
+      "description": "Red Hat Container Health Index grade (A best, F worst) of the highest downstream tag.",
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 4,
+        "y": 6
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "orientation": "auto",
+        "textMode": "value_and_name",
+        "colorMode": "background",
+        "graphMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "N/A",
+                  "color": "text",
+                  "index": 0
+                },
+                "1": {
+                  "text": "A",
+                  "color": "green",
+                  "index": 1
+                },
+                "2": {
+                  "text": "B",
+                  "color": "green",
+                  "index": 2
+                },
+                "3": {
+                  "text": "C",
+                  "color": "yellow",
+                  "index": 3
+                },
+                "4": {
+                  "text": "D",
+                  "color": "orange",
+                  "index": 4
+                },
+                "5": {
+                  "text": "E",
+                  "color": "red",
+                  "index": 5
+                },
+                "6": {
+                  "text": "F",
+                  "color": "red",
+                  "index": 6
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-controller-rhel9\"} and on(registry,image,tag) skupper_image_latest{registry=\"catalog.redhat.com\"}",
+          "legendFormat": "{{tag}}",
+          "refId": "A",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "id": 153,
+      "type": "stat",
+      "title": "kube-adaptor",
+      "description": "Red Hat Container Health Index grade (A best, F worst) of the highest downstream tag.",
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 8,
+        "y": 6
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "orientation": "auto",
+        "textMode": "value_and_name",
+        "colorMode": "background",
+        "graphMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "N/A",
+                  "color": "text",
+                  "index": 0
+                },
+                "1": {
+                  "text": "A",
+                  "color": "green",
+                  "index": 1
+                },
+                "2": {
+                  "text": "B",
+                  "color": "green",
+                  "index": 2
+                },
+                "3": {
+                  "text": "C",
+                  "color": "yellow",
+                  "index": 3
+                },
+                "4": {
+                  "text": "D",
+                  "color": "orange",
+                  "index": 4
+                },
+                "5": {
+                  "text": "E",
+                  "color": "red",
+                  "index": 5
+                },
+                "6": {
+                  "text": "F",
+                  "color": "red",
+                  "index": 6
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-kube-adaptor-rhel9\"} and on(registry,image,tag) skupper_image_latest{registry=\"catalog.redhat.com\"}",
+          "legendFormat": "{{tag}}",
+          "refId": "A",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "id": 154,
+      "type": "stat",
+      "title": "network-observer",
+      "description": "Red Hat Container Health Index grade (A best, F worst) of the highest downstream tag.",
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 12,
+        "y": 6
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "orientation": "auto",
+        "textMode": "value_and_name",
+        "colorMode": "background",
+        "graphMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "N/A",
+                  "color": "text",
+                  "index": 0
+                },
+                "1": {
+                  "text": "A",
+                  "color": "green",
+                  "index": 1
+                },
+                "2": {
+                  "text": "B",
+                  "color": "green",
+                  "index": 2
+                },
+                "3": {
+                  "text": "C",
+                  "color": "yellow",
+                  "index": 3
+                },
+                "4": {
+                  "text": "D",
+                  "color": "orange",
+                  "index": 4
+                },
+                "5": {
+                  "text": "E",
+                  "color": "red",
+                  "index": 5
+                },
+                "6": {
+                  "text": "F",
+                  "color": "red",
+                  "index": 6
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-network-observer-rhel9\"} and on(registry,image,tag) skupper_image_latest{registry=\"catalog.redhat.com\"}",
+          "legendFormat": "{{tag}}",
+          "refId": "A",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "id": 155,
+      "type": "stat",
+      "title": "cli",
+      "description": "Red Hat Container Health Index grade (A best, F worst) of the highest downstream tag.",
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 16,
+        "y": 6
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "orientation": "auto",
+        "textMode": "value_and_name",
+        "colorMode": "background",
+        "graphMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "N/A",
+                  "color": "text",
+                  "index": 0
+                },
+                "1": {
+                  "text": "A",
+                  "color": "green",
+                  "index": 1
+                },
+                "2": {
+                  "text": "B",
+                  "color": "green",
+                  "index": 2
+                },
+                "3": {
+                  "text": "C",
+                  "color": "yellow",
+                  "index": 3
+                },
+                "4": {
+                  "text": "D",
+                  "color": "orange",
+                  "index": 4
+                },
+                "5": {
+                  "text": "E",
+                  "color": "red",
+                  "index": 5
+                },
+                "6": {
+                  "text": "F",
+                  "color": "red",
+                  "index": 6
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-cli-rhel9\"} and on(registry,image,tag) skupper_image_latest{registry=\"catalog.redhat.com\"}",
+          "legendFormat": "{{tag}}",
+          "refId": "A",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "id": 156,
+      "type": "stat",
+      "title": "system-controller",
+      "description": "Red Hat Container Health Index grade (A best, F worst) of the highest downstream tag.",
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 6
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "orientation": "auto",
+        "textMode": "value_and_name",
+        "colorMode": "background",
+        "graphMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "N/A",
+                  "color": "text",
+                  "index": 0
+                },
+                "1": {
+                  "text": "A",
+                  "color": "green",
+                  "index": 1
+                },
+                "2": {
+                  "text": "B",
+                  "color": "green",
+                  "index": 2
+                },
+                "3": {
+                  "text": "C",
+                  "color": "yellow",
+                  "index": 3
+                },
+                "4": {
+                  "text": "D",
+                  "color": "orange",
+                  "index": 4
+                },
+                "5": {
+                  "text": "E",
+                  "color": "red",
+                  "index": 5
+                },
+                "6": {
+                  "text": "F",
+                  "color": "red",
+                  "index": 6
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-system-controller-rhel9\"} and on(registry,image,tag) skupper_image_latest{registry=\"catalog.redhat.com\"}",
+          "legendFormat": "{{tag}}",
+          "refId": "A",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 10
+      },
       "id": 200,
       "title": "skupper-router",
       "type": "row"
     },
     {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "fieldConfig": {
-        "defaults": { "custom": { "align": "auto" } },
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
         "overrides": [
-          { "matcher": { "id": "byName", "options": "Tag" },      "properties": [{ "id": "custom.width", "value": 80 }] },
-          { "matcher": { "id": "byName", "options": "CVE" },       "properties": [{ "id": "custom.width", "value": 200 }] },
-          { "matcher": { "id": "byName", "options": "Severity" },  "properties": [{ "id": "custom.width", "value": 90 }] },
-          { "matcher": { "id": "byName", "options": "Package" },   "properties": [{ "id": "custom.width", "value": 200 }] }
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tag"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CVE"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Severity"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Package"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          }
         ]
       },
-      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 6 },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 11
+      },
       "id": 201,
-      "options": { "showHeader": true, "sortBy": [{ "displayName": "Severity", "desc": false }] },
-      "title": "skupper-router — CVE details",
+      "options": {
+        "showHeader": true
+      },
+      "title": "skupper-router \u2014 Upstream (quay.io)",
       "type": "table",
-      "targets": [{
-        "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-        "expr": "skupper_cve_info{image=\"skupper-router\",tag=~\"$tag\"}",
-        "legendFormat": "",
-        "refId": "A",
-        "instant": true,
-        "format": "table"
-      }],
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "skupper_cve_info{registry=\"quay.io\",image=\"skupper-router\",tag=~\"$tag\"}",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        }
+      ],
       "transformations": [
-        { "id": "filterFieldsByName", "options": { "include": { "names": ["tag", "cve_id", "severity", "package"] } } },
-        { "id": "organize", "options": { "renameByName": { "tag": "Tag", "cve_id": "CVE", "severity": "Severity", "package": "Package" } } }
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "cve_id",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "severity_rank",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "tag_sort",
+                "desc": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "tag",
+                "cve_id",
+                "severity",
+                "package"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "tag": "Tag",
+              "cve_id": "CVE",
+              "severity": "Severity",
+              "package": "Package"
+            }
+          }
+        }
       ]
     },
-
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tag"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CVE"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Severity"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Package"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Health Index"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "N/A",
+                        "color": "text",
+                        "index": 0
+                      },
+                      "1": {
+                        "text": "A",
+                        "color": "green",
+                        "index": 1
+                      },
+                      "2": {
+                        "text": "B",
+                        "color": "green",
+                        "index": 2
+                      },
+                      "3": {
+                        "text": "C",
+                        "color": "yellow",
+                        "index": 3
+                      },
+                      "4": {
+                        "text": "D",
+                        "color": "orange",
+                        "index": 4
+                      },
+                      "5": {
+                        "text": "E",
+                        "color": "red",
+                        "index": 5
+                      },
+                      "6": {
+                        "text": "F",
+                        "color": "red",
+                        "index": 6
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 11
+      },
+      "id": 202,
+      "options": {
+        "showHeader": true
+      },
+      "title": "skupper-router \u2014 Downstream (catalog.redhat.com)",
+      "type": "table",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-router-rhel9\",tag=~\"$tag\"} * on(registry,image,tag) group_left() skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-router-rhel9\"}",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "cve_id",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "severity_rank",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "tag_sort",
+                "desc": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "cve_id",
+                "package",
+                "severity",
+                "tag",
+                "Value"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "cve_id": "CVE",
+              "package": "Package",
+              "severity": "Severity",
+              "tag": "Tag",
+              "Value": "Health Index"
+            },
+            "indexByName": {
+              "cve_id": 0,
+              "package": 1,
+              "severity": 2,
+              "tag": 3,
+              "Value": 4
+            }
+          }
+        }
+      ]
+    },
     {
       "collapsed": false,
-      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 14 },
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 19
+      },
       "id": 300,
       "title": "controller",
       "type": "row"
     },
     {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "fieldConfig": {
-        "defaults": { "custom": { "align": "auto" } },
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
         "overrides": [
-          { "matcher": { "id": "byName", "options": "Tag" },      "properties": [{ "id": "custom.width", "value": 80 }] },
-          { "matcher": { "id": "byName", "options": "CVE" },       "properties": [{ "id": "custom.width", "value": 200 }] },
-          { "matcher": { "id": "byName", "options": "Severity" },  "properties": [{ "id": "custom.width", "value": 90 }] },
-          { "matcher": { "id": "byName", "options": "Package" },   "properties": [{ "id": "custom.width", "value": 200 }] }
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tag"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CVE"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Severity"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Package"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          }
         ]
       },
-      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 15 },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 20
+      },
       "id": 301,
-      "options": { "showHeader": true, "sortBy": [{ "displayName": "Severity", "desc": false }] },
-      "title": "controller — CVE details",
+      "options": {
+        "showHeader": true
+      },
+      "title": "controller \u2014 Upstream (quay.io)",
       "type": "table",
-      "targets": [{
-        "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-        "expr": "skupper_cve_info{image=\"controller\",tag=~\"$tag\"}",
-        "legendFormat": "",
-        "refId": "A",
-        "instant": true,
-        "format": "table"
-      }],
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "skupper_cve_info{registry=\"quay.io\",image=\"controller\",tag=~\"$tag\"}",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        }
+      ],
       "transformations": [
-        { "id": "filterFieldsByName", "options": { "include": { "names": ["tag", "cve_id", "severity", "package"] } } },
-        { "id": "organize", "options": { "renameByName": { "tag": "Tag", "cve_id": "CVE", "severity": "Severity", "package": "Package" } } }
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "cve_id",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "severity_rank",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "tag_sort",
+                "desc": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "tag",
+                "cve_id",
+                "severity",
+                "package"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "tag": "Tag",
+              "cve_id": "CVE",
+              "severity": "Severity",
+              "package": "Package"
+            }
+          }
+        }
       ]
     },
-
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tag"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CVE"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Severity"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Package"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Health Index"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "N/A",
+                        "color": "text",
+                        "index": 0
+                      },
+                      "1": {
+                        "text": "A",
+                        "color": "green",
+                        "index": 1
+                      },
+                      "2": {
+                        "text": "B",
+                        "color": "green",
+                        "index": 2
+                      },
+                      "3": {
+                        "text": "C",
+                        "color": "yellow",
+                        "index": 3
+                      },
+                      "4": {
+                        "text": "D",
+                        "color": "orange",
+                        "index": 4
+                      },
+                      "5": {
+                        "text": "E",
+                        "color": "red",
+                        "index": 5
+                      },
+                      "6": {
+                        "text": "F",
+                        "color": "red",
+                        "index": 6
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 20
+      },
+      "id": 302,
+      "options": {
+        "showHeader": true
+      },
+      "title": "controller \u2014 Downstream (catalog.redhat.com)",
+      "type": "table",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-controller-rhel9\",tag=~\"$tag\"} * on(registry,image,tag) group_left() skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-controller-rhel9\"}",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "cve_id",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "severity_rank",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "tag_sort",
+                "desc": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "cve_id",
+                "package",
+                "severity",
+                "tag",
+                "Value"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "cve_id": "CVE",
+              "package": "Package",
+              "severity": "Severity",
+              "tag": "Tag",
+              "Value": "Health Index"
+            },
+            "indexByName": {
+              "cve_id": 0,
+              "package": 1,
+              "severity": 2,
+              "tag": 3,
+              "Value": 4
+            }
+          }
+        }
+      ]
+    },
     {
       "collapsed": false,
-      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 23 },
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 28
+      },
       "id": 400,
       "title": "kube-adaptor",
       "type": "row"
     },
     {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "fieldConfig": {
-        "defaults": { "custom": { "align": "auto" } },
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
         "overrides": [
-          { "matcher": { "id": "byName", "options": "Tag" },      "properties": [{ "id": "custom.width", "value": 80 }] },
-          { "matcher": { "id": "byName", "options": "CVE" },       "properties": [{ "id": "custom.width", "value": 200 }] },
-          { "matcher": { "id": "byName", "options": "Severity" },  "properties": [{ "id": "custom.width", "value": 90 }] },
-          { "matcher": { "id": "byName", "options": "Package" },   "properties": [{ "id": "custom.width", "value": 200 }] }
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tag"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CVE"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Severity"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Package"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          }
         ]
       },
-      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 24 },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 29
+      },
       "id": 401,
-      "options": { "showHeader": true, "sortBy": [{ "displayName": "Severity", "desc": false }] },
-      "title": "kube-adaptor — CVE details",
+      "options": {
+        "showHeader": true
+      },
+      "title": "kube-adaptor \u2014 Upstream (quay.io)",
       "type": "table",
-      "targets": [{
-        "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-        "expr": "skupper_cve_info{image=\"kube-adaptor\",tag=~\"$tag\"}",
-        "legendFormat": "",
-        "refId": "A",
-        "instant": true,
-        "format": "table"
-      }],
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "skupper_cve_info{registry=\"quay.io\",image=\"kube-adaptor\",tag=~\"$tag\"}",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        }
+      ],
       "transformations": [
-        { "id": "filterFieldsByName", "options": { "include": { "names": ["tag", "cve_id", "severity", "package"] } } },
-        { "id": "organize", "options": { "renameByName": { "tag": "Tag", "cve_id": "CVE", "severity": "Severity", "package": "Package" } } }
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "cve_id",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "severity_rank",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "tag_sort",
+                "desc": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "tag",
+                "cve_id",
+                "severity",
+                "package"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "tag": "Tag",
+              "cve_id": "CVE",
+              "severity": "Severity",
+              "package": "Package"
+            }
+          }
+        }
       ]
     },
-
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tag"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CVE"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Severity"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Package"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Health Index"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "N/A",
+                        "color": "text",
+                        "index": 0
+                      },
+                      "1": {
+                        "text": "A",
+                        "color": "green",
+                        "index": 1
+                      },
+                      "2": {
+                        "text": "B",
+                        "color": "green",
+                        "index": 2
+                      },
+                      "3": {
+                        "text": "C",
+                        "color": "yellow",
+                        "index": 3
+                      },
+                      "4": {
+                        "text": "D",
+                        "color": "orange",
+                        "index": 4
+                      },
+                      "5": {
+                        "text": "E",
+                        "color": "red",
+                        "index": 5
+                      },
+                      "6": {
+                        "text": "F",
+                        "color": "red",
+                        "index": 6
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 29
+      },
+      "id": 402,
+      "options": {
+        "showHeader": true
+      },
+      "title": "kube-adaptor \u2014 Downstream (catalog.redhat.com)",
+      "type": "table",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-kube-adaptor-rhel9\",tag=~\"$tag\"} * on(registry,image,tag) group_left() skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-kube-adaptor-rhel9\"}",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "cve_id",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "severity_rank",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "tag_sort",
+                "desc": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "cve_id",
+                "package",
+                "severity",
+                "tag",
+                "Value"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "cve_id": "CVE",
+              "package": "Package",
+              "severity": "Severity",
+              "tag": "Tag",
+              "Value": "Health Index"
+            },
+            "indexByName": {
+              "cve_id": 0,
+              "package": 1,
+              "severity": 2,
+              "tag": 3,
+              "Value": 4
+            }
+          }
+        }
+      ]
+    },
     {
       "collapsed": false,
-      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 32 },
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 37
+      },
       "id": 500,
       "title": "network-observer",
       "type": "row"
     },
     {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "fieldConfig": {
-        "defaults": { "custom": { "align": "auto" } },
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
         "overrides": [
-          { "matcher": { "id": "byName", "options": "Tag" },      "properties": [{ "id": "custom.width", "value": 80 }] },
-          { "matcher": { "id": "byName", "options": "CVE" },       "properties": [{ "id": "custom.width", "value": 200 }] },
-          { "matcher": { "id": "byName", "options": "Severity" },  "properties": [{ "id": "custom.width", "value": 90 }] },
-          { "matcher": { "id": "byName", "options": "Package" },   "properties": [{ "id": "custom.width", "value": 200 }] }
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tag"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CVE"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Severity"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Package"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          }
         ]
       },
-      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 33 },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 38
+      },
       "id": 501,
-      "options": { "showHeader": true, "sortBy": [{ "displayName": "Severity", "desc": false }] },
-      "title": "network-observer — CVE details",
+      "options": {
+        "showHeader": true
+      },
+      "title": "network-observer \u2014 Upstream (quay.io)",
       "type": "table",
-      "targets": [{
-        "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-        "expr": "skupper_cve_info{image=\"network-observer\",tag=~\"$tag\"}",
-        "legendFormat": "",
-        "refId": "A",
-        "instant": true,
-        "format": "table"
-      }],
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "skupper_cve_info{registry=\"quay.io\",image=\"network-observer\",tag=~\"$tag\"}",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        }
+      ],
       "transformations": [
-        { "id": "filterFieldsByName", "options": { "include": { "names": ["tag", "cve_id", "severity", "package"] } } },
-        { "id": "organize", "options": { "renameByName": { "tag": "Tag", "cve_id": "CVE", "severity": "Severity", "package": "Package" } } }
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "cve_id",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "severity_rank",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "tag_sort",
+                "desc": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "tag",
+                "cve_id",
+                "severity",
+                "package"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "tag": "Tag",
+              "cve_id": "CVE",
+              "severity": "Severity",
+              "package": "Package"
+            }
+          }
+        }
       ]
     },
-
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tag"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CVE"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Severity"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Package"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Health Index"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "N/A",
+                        "color": "text",
+                        "index": 0
+                      },
+                      "1": {
+                        "text": "A",
+                        "color": "green",
+                        "index": 1
+                      },
+                      "2": {
+                        "text": "B",
+                        "color": "green",
+                        "index": 2
+                      },
+                      "3": {
+                        "text": "C",
+                        "color": "yellow",
+                        "index": 3
+                      },
+                      "4": {
+                        "text": "D",
+                        "color": "orange",
+                        "index": 4
+                      },
+                      "5": {
+                        "text": "E",
+                        "color": "red",
+                        "index": 5
+                      },
+                      "6": {
+                        "text": "F",
+                        "color": "red",
+                        "index": 6
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 38
+      },
+      "id": 502,
+      "options": {
+        "showHeader": true
+      },
+      "title": "network-observer \u2014 Downstream (catalog.redhat.com)",
+      "type": "table",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-network-observer-rhel9\",tag=~\"$tag\"} * on(registry,image,tag) group_left() skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-network-observer-rhel9\"}",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "cve_id",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "severity_rank",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "tag_sort",
+                "desc": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "cve_id",
+                "package",
+                "severity",
+                "tag",
+                "Value"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "cve_id": "CVE",
+              "package": "Package",
+              "severity": "Severity",
+              "tag": "Tag",
+              "Value": "Health Index"
+            },
+            "indexByName": {
+              "cve_id": 0,
+              "package": 1,
+              "severity": 2,
+              "tag": 3,
+              "Value": 4
+            }
+          }
+        }
+      ]
+    },
     {
       "collapsed": false,
-      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 41 },
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 46
+      },
       "id": 600,
       "title": "cli",
       "type": "row"
     },
     {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "fieldConfig": {
-        "defaults": { "custom": { "align": "auto" } },
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
         "overrides": [
-          { "matcher": { "id": "byName", "options": "Tag" },      "properties": [{ "id": "custom.width", "value": 80 }] },
-          { "matcher": { "id": "byName", "options": "CVE" },       "properties": [{ "id": "custom.width", "value": 200 }] },
-          { "matcher": { "id": "byName", "options": "Severity" },  "properties": [{ "id": "custom.width", "value": 90 }] },
-          { "matcher": { "id": "byName", "options": "Package" },   "properties": [{ "id": "custom.width", "value": 200 }] }
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tag"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CVE"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Severity"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Package"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          }
         ]
       },
-      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 42 },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 47
+      },
       "id": 601,
-      "options": { "showHeader": true, "sortBy": [{ "displayName": "Severity", "desc": false }] },
-      "title": "cli — CVE details",
+      "options": {
+        "showHeader": true
+      },
+      "title": "cli \u2014 Upstream (quay.io)",
       "type": "table",
-      "targets": [{
-        "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-        "expr": "skupper_cve_info{image=\"cli\",tag=~\"$tag\"}",
-        "legendFormat": "",
-        "refId": "A",
-        "instant": true,
-        "format": "table"
-      }],
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "skupper_cve_info{registry=\"quay.io\",image=\"cli\",tag=~\"$tag\"}",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        }
+      ],
       "transformations": [
-        { "id": "filterFieldsByName", "options": { "include": { "names": ["tag", "cve_id", "severity", "package"] } } },
-        { "id": "organize", "options": { "renameByName": { "tag": "Tag", "cve_id": "CVE", "severity": "Severity", "package": "Package" } } }
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "cve_id",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "severity_rank",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "tag_sort",
+                "desc": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "tag",
+                "cve_id",
+                "severity",
+                "package"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "tag": "Tag",
+              "cve_id": "CVE",
+              "severity": "Severity",
+              "package": "Package"
+            }
+          }
+        }
       ]
     },
-
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tag"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CVE"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Severity"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Package"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Health Index"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "N/A",
+                        "color": "text",
+                        "index": 0
+                      },
+                      "1": {
+                        "text": "A",
+                        "color": "green",
+                        "index": 1
+                      },
+                      "2": {
+                        "text": "B",
+                        "color": "green",
+                        "index": 2
+                      },
+                      "3": {
+                        "text": "C",
+                        "color": "yellow",
+                        "index": 3
+                      },
+                      "4": {
+                        "text": "D",
+                        "color": "orange",
+                        "index": 4
+                      },
+                      "5": {
+                        "text": "E",
+                        "color": "red",
+                        "index": 5
+                      },
+                      "6": {
+                        "text": "F",
+                        "color": "red",
+                        "index": 6
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 47
+      },
+      "id": 602,
+      "options": {
+        "showHeader": true
+      },
+      "title": "cli \u2014 Downstream (catalog.redhat.com)",
+      "type": "table",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-cli-rhel9\",tag=~\"$tag\"} * on(registry,image,tag) group_left() skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-cli-rhel9\"}",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "cve_id",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "severity_rank",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "tag_sort",
+                "desc": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "cve_id",
+                "package",
+                "severity",
+                "tag",
+                "Value"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "cve_id": "CVE",
+              "package": "Package",
+              "severity": "Severity",
+              "tag": "Tag",
+              "Value": "Health Index"
+            },
+            "indexByName": {
+              "cve_id": 0,
+              "package": 1,
+              "severity": 2,
+              "tag": 3,
+              "Value": 4
+            }
+          }
+        }
+      ]
+    },
     {
       "collapsed": false,
-      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 50 },
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 55
+      },
       "id": 700,
       "title": "system-controller",
       "type": "row"
     },
     {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "fieldConfig": {
-        "defaults": { "custom": { "align": "auto" } },
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
         "overrides": [
-          { "matcher": { "id": "byName", "options": "Tag" },      "properties": [{ "id": "custom.width", "value": 80 }] },
-          { "matcher": { "id": "byName", "options": "CVE" },       "properties": [{ "id": "custom.width", "value": 200 }] },
-          { "matcher": { "id": "byName", "options": "Severity" },  "properties": [{ "id": "custom.width", "value": 90 }] },
-          { "matcher": { "id": "byName", "options": "Package" },   "properties": [{ "id": "custom.width", "value": 200 }] }
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tag"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CVE"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Severity"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Package"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          }
         ]
       },
-      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 51 },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 56
+      },
       "id": 701,
-      "options": { "showHeader": true, "sortBy": [{ "displayName": "Severity", "desc": false }] },
-      "title": "system-controller — CVE details",
+      "options": {
+        "showHeader": true
+      },
+      "title": "system-controller \u2014 Upstream (quay.io)",
       "type": "table",
-      "targets": [{
-        "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-        "expr": "skupper_cve_info{image=\"system-controller\",tag=~\"$tag\"}",
-        "legendFormat": "",
-        "refId": "A",
-        "instant": true,
-        "format": "table"
-      }],
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "skupper_cve_info{registry=\"quay.io\",image=\"system-controller\",tag=~\"$tag\"}",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        }
+      ],
       "transformations": [
-        { "id": "filterFieldsByName", "options": { "include": { "names": ["tag", "cve_id", "severity", "package"] } } },
-        { "id": "organize", "options": { "renameByName": { "tag": "Tag", "cve_id": "CVE", "severity": "Severity", "package": "Package" } } }
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "cve_id",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "severity_rank",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "tag_sort",
+                "desc": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "tag",
+                "cve_id",
+                "severity",
+                "package"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "tag": "Tag",
+              "cve_id": "CVE",
+              "severity": "Severity",
+              "package": "Package"
+            }
+          }
+        }
       ]
     },
-
     {
-      "collapsed": false,
-      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 59 },
-      "id": 104,
-      "title": "Last Scan Timestamps",
-      "type": "row"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": {
-        "defaults": { "unit": "dateTimeAsIso", "custom": { "align": "auto" } },
-        "overrides": []
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
       },
-      "gridPos": { "h": 6, "w": 24, "x": 0, "y": 60 },
-      "id": 8,
-      "options": { "showHeader": true },
-      "title": "Last Successful Scan per Image",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tag"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CVE"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Severity"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Package"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Health Index"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "N/A",
+                        "color": "text",
+                        "index": 0
+                      },
+                      "1": {
+                        "text": "A",
+                        "color": "green",
+                        "index": 1
+                      },
+                      "2": {
+                        "text": "B",
+                        "color": "green",
+                        "index": 2
+                      },
+                      "3": {
+                        "text": "C",
+                        "color": "yellow",
+                        "index": 3
+                      },
+                      "4": {
+                        "text": "D",
+                        "color": "orange",
+                        "index": 4
+                      },
+                      "5": {
+                        "text": "E",
+                        "color": "red",
+                        "index": 5
+                      },
+                      "6": {
+                        "text": "F",
+                        "color": "red",
+                        "index": 6
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 56
+      },
+      "id": 702,
+      "options": {
+        "showHeader": true
+      },
+      "title": "system-controller \u2014 Downstream (catalog.redhat.com)",
       "type": "table",
-      "targets": [{
-        "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-        "expr": "skupper_image_last_scan_timestamp_seconds * 1000",
-        "legendFormat": "{{registry}} / {{image}}:{{tag}}",
-        "refId": "A",
-        "instant": true,
-        "format": "table"
-      }],
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-system-controller-rhel9\",tag=~\"$tag\"} * on(registry,image,tag) group_left() skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-system-controller-rhel9\"}",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        }
+      ],
       "transformations": [
-        { "id": "filterFieldsByName", "options": { "include": { "names": ["registry", "image", "tag", "Value"] } } },
-        { "id": "organize", "options": { "renameByName": { "registry": "Registry", "image": "Image", "tag": "Tag", "Value": "Last Scan" } } }
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "cve_id",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "severity_rank",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "tag_sort",
+                "desc": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "cve_id",
+                "package",
+                "severity",
+                "tag",
+                "Value"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "cve_id": "CVE",
+              "package": "Package",
+              "severity": "Severity",
+              "tag": "Tag",
+              "Value": "Health Index"
+            },
+            "indexByName": {
+              "cve_id": 0,
+              "package": 1,
+              "severity": 2,
+              "tag": 3,
+              "Value": 4
+            }
+          }
+        }
       ]
     }
   ],
   "refresh": "1m",
   "schemaVersion": 38,
-  "tags": ["skupper", "security", "cve"],
+  "tags": [
+    "skupper",
+    "security",
+    "cve"
+  ],
   "templating": {
     "list": [
       {
@@ -339,7 +3237,10 @@
         "type": "datasource"
       },
       {
-        "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${DS_PROMETHEUS}"
+        },
         "definition": "label_values(skupper_cve_total, tag)",
         "hide": 0,
         "includeAll": true,
@@ -357,7 +3258,10 @@
       }
     ]
   },
-  "time": { "from": "now-7d", "to": "now" },
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
   "timepicker": {},
   "timezone": "browser",
   "title": "Skupper CVE Dashboard",

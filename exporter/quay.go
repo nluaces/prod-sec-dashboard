@@ -149,12 +149,22 @@ func collectQuayMetrics(client *quayClient, images []string) {
 			slog.Error("quay: failed to list tags", "image", image, "error", err.Error())
 			continue
 		}
+		var releaseTags []string
 		for _, tag := range tags {
 			if !semverTag.MatchString(tag.Name) {
 				slog.Debug("quay: skipping non-release tag", "image", image, "tag", tag.Name)
 				continue
 			}
-			collectQuayTag(client, image, tag)
+			releaseTags = append(releaseTags, tag.Name)
+		}
+		series.listedTags("quay.io", image, releaseTags)
+		if latest, ok := highestTag(releaseTags); ok {
+			series.gauge(imageLatestVec, "quay.io", image, latest).Set(1)
+		}
+		for _, tag := range tags {
+			if semverTag.MatchString(tag.Name) {
+				collectQuayTag(client, image, tag)
+			}
 		}
 	}
 }
@@ -163,6 +173,7 @@ func collectQuayTag(client *quayClient, image string, tag quayTag) {
 	digests := tag.childDigests()
 	if len(digests) == 0 {
 		slog.Warn("quay: no scannable digest", "image", image, "tag", tag.Name)
+		series.fail("quay.io", image, tag.Name)
 		return
 	}
 
@@ -184,18 +195,22 @@ func collectQuayTag(client *quayClient, image string, tag quayTag) {
 			for _, v := range feature.Vulnerabilities {
 				sev := normalizeSeverity(v.Severity)
 				counts[sev]++
-				cveInfoVec.WithLabelValues("quay.io", image, tag.Name, v.Name, sev, feature.Name).Set(1)
+				series.gauge(cveInfoVec, "quay.io", image, tag.Name, v.Name, sev, feature.Name, tagSortKey(tag.Name), severityRank(sev)).Set(1)
 			}
 		}
 	}
 
+	// Keep the previous series if any digest failed or is still queued.
+	if scanned < len(digests) {
+		series.fail("quay.io", image, tag.Name)
+	}
 	if scanned == 0 {
 		return
 	}
 
 	for sev, count := range counts {
-		cveTotalVec.WithLabelValues("quay.io", image, tag.Name, sev).Set(count)
+		series.gauge(cveTotalVec, "quay.io", image, tag.Name, sev).Set(count)
 	}
-	imageLastScanVec.WithLabelValues("quay.io", image, tag.Name).SetToCurrentTime()
+	series.gauge(imageLastScanVec, "quay.io", image, tag.Name).SetToCurrentTime()
 	slog.Info("quay: scan complete", "image", image, "tag", tag.Name, "digests_scanned", scanned, "total_cves", totalCVEs(counts))
 }
