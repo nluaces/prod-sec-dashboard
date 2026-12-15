@@ -1133,6 +1133,30 @@
                 "value": 200
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Downgrade in"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              },
+              {
+                "id": "unit",
+                "value": "suffix: days"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "noValue",
+                "value": "\u2014"
+              }
+            ]
           }
         ]
       },
@@ -1159,9 +1183,27 @@
           "refId": "A",
           "instant": true,
           "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "clamp_min((skupper_image_health_downgrade_timestamp_seconds{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-router-rhel9\",tag=~\"$tag\"} - time()) / 86400, 0)",
+          "legendFormat": "",
+          "refId": "B",
+          "instant": true,
+          "format": "table"
         }
       ],
       "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "tag",
+            "mode": "outerTabular"
+          }
+        },
         {
           "id": "sortBy",
           "options": {
@@ -1206,7 +1248,8 @@
                 "cve_id",
                 "package",
                 "severity",
-                "tag"
+                "tag",
+                "Value #B"
               ]
             }
           }
@@ -1218,17 +1261,20 @@
               "cve_id": "CVE",
               "package": "Package",
               "severity": "Severity",
-              "tag": "Tag"
+              "tag": "Tag",
+              "Value #B": "Downgrade in"
             },
             "indexByName": {
               "cve_id": 0,
               "package": 1,
               "severity": 2,
-              "tag": 3
+              "tag": 3,
+              "Value #B": 4
             }
           }
         }
-      ]
+      ],
+      "description": "Downgrade in = days left until Red Hat's Container Health Index lowers this tag's grade (0 = due at the next scan, \u2014 = grade cannot get worse)."
     },
     {
       "collapsed": false,
@@ -1451,6 +1497,30 @@
                 "value": 200
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Downgrade in"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              },
+              {
+                "id": "unit",
+                "value": "suffix: days"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "noValue",
+                "value": "\u2014"
+              }
+            ]
           }
         ]
       },
@@ -1477,9 +1547,27 @@
           "refId": "A",
           "instant": true,
           "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "clamp_min((skupper_image_health_downgrade_timestamp_seconds{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-controller-rhel9\",tag=~\"$tag\"} - time()) / 86400, 0)",
+          "legendFormat": "",
+          "refId": "B",
+          "instant": true,
+          "format": "table"
         }
       ],
       "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "tag",
+            "mode": "outerTabular"
+          }
+        },
         {
           "id": "sortBy",
           "options": {
@@ -1524,7 +1612,8 @@
                 "cve_id",
                 "package",
                 "severity",
-                "tag"
+                "tag",
+                "Value #B"
               ]
             }
           }
@@ -1536,17 +1625,20 @@
               "cve_id": "CVE",
               "package": "Package",
               "severity": "Severity",
-              "tag": "Tag"
+              "tag": "Tag",
+              "Value #B": "Downgrade in"
             },
             "indexByName": {
               "cve_id": 0,
               "package": 1,
               "severity": 2,
-              "tag": 3
+              "tag": 3,
+              "Value #B": 4
             }
           }
         }
-      ]
+      ],
+      "description": "Downgrade in = days left until Red Hat's Container Health Index lowers this tag's grade (0 = due at the next scan, \u2014 = grade cannot get worse)."
     },
     {
       "collapsed": false,
@@ -1769,6 +1861,30 @@
                 "value": 200
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Downgrade in"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              },
+              {
+                "id": "unit",
+                "value": "suffix: days"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "noValue",
+                "value": "\u2014"
+              }
+            ]
           }
         ]
       },
@@ -1795,9 +1911,27 @@
           "refId": "A",
           "instant": true,
           "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "clamp_min((skupper_image_health_downgrade_timestamp_seconds{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-kube-adaptor-rhel9\",tag=~\"$tag\"} - time()) / 86400, 0)",
+          "legendFormat": "",
+          "refId": "B",
+          "instant": true,
+          "format": "table"
         }
       ],
       "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "tag",
+            "mode": "outerTabular"
+          }
+        },
         {
           "id": "sortBy",
           "options": {
@@ -1842,7 +1976,8 @@
                 "cve_id",
                 "package",
                 "severity",
-                "tag"
+                "tag",
+                "Value #B"
               ]
             }
           }
@@ -1854,17 +1989,20 @@
               "cve_id": "CVE",
               "package": "Package",
               "severity": "Severity",
-              "tag": "Tag"
+              "tag": "Tag",
+              "Value #B": "Downgrade in"
             },
             "indexByName": {
               "cve_id": 0,
               "package": 1,
               "severity": 2,
-              "tag": 3
+              "tag": 3,
+              "Value #B": 4
             }
           }
         }
-      ]
+      ],
+      "description": "Downgrade in = days left until Red Hat's Container Health Index lowers this tag's grade (0 = due at the next scan, \u2014 = grade cannot get worse)."
     },
     {
       "collapsed": false,
@@ -2087,6 +2225,30 @@
                 "value": 200
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Downgrade in"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              },
+              {
+                "id": "unit",
+                "value": "suffix: days"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "noValue",
+                "value": "\u2014"
+              }
+            ]
           }
         ]
       },
@@ -2113,9 +2275,27 @@
           "refId": "A",
           "instant": true,
           "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "clamp_min((skupper_image_health_downgrade_timestamp_seconds{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-network-observer-rhel9\",tag=~\"$tag\"} - time()) / 86400, 0)",
+          "legendFormat": "",
+          "refId": "B",
+          "instant": true,
+          "format": "table"
         }
       ],
       "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "tag",
+            "mode": "outerTabular"
+          }
+        },
         {
           "id": "sortBy",
           "options": {
@@ -2160,7 +2340,8 @@
                 "cve_id",
                 "package",
                 "severity",
-                "tag"
+                "tag",
+                "Value #B"
               ]
             }
           }
@@ -2172,17 +2353,20 @@
               "cve_id": "CVE",
               "package": "Package",
               "severity": "Severity",
-              "tag": "Tag"
+              "tag": "Tag",
+              "Value #B": "Downgrade in"
             },
             "indexByName": {
               "cve_id": 0,
               "package": 1,
               "severity": 2,
-              "tag": 3
+              "tag": 3,
+              "Value #B": 4
             }
           }
         }
-      ]
+      ],
+      "description": "Downgrade in = days left until Red Hat's Container Health Index lowers this tag's grade (0 = due at the next scan, \u2014 = grade cannot get worse)."
     },
     {
       "collapsed": false,
@@ -2405,6 +2589,30 @@
                 "value": 200
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Downgrade in"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              },
+              {
+                "id": "unit",
+                "value": "suffix: days"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "noValue",
+                "value": "\u2014"
+              }
+            ]
           }
         ]
       },
@@ -2431,9 +2639,27 @@
           "refId": "A",
           "instant": true,
           "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "clamp_min((skupper_image_health_downgrade_timestamp_seconds{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-cli-rhel9\",tag=~\"$tag\"} - time()) / 86400, 0)",
+          "legendFormat": "",
+          "refId": "B",
+          "instant": true,
+          "format": "table"
         }
       ],
       "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "tag",
+            "mode": "outerTabular"
+          }
+        },
         {
           "id": "sortBy",
           "options": {
@@ -2478,7 +2704,8 @@
                 "cve_id",
                 "package",
                 "severity",
-                "tag"
+                "tag",
+                "Value #B"
               ]
             }
           }
@@ -2490,17 +2717,20 @@
               "cve_id": "CVE",
               "package": "Package",
               "severity": "Severity",
-              "tag": "Tag"
+              "tag": "Tag",
+              "Value #B": "Downgrade in"
             },
             "indexByName": {
               "cve_id": 0,
               "package": 1,
               "severity": 2,
-              "tag": 3
+              "tag": 3,
+              "Value #B": 4
             }
           }
         }
-      ]
+      ],
+      "description": "Downgrade in = days left until Red Hat's Container Health Index lowers this tag's grade (0 = due at the next scan, \u2014 = grade cannot get worse)."
     },
     {
       "collapsed": false,
@@ -2723,6 +2953,30 @@
                 "value": 200
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Downgrade in"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              },
+              {
+                "id": "unit",
+                "value": "suffix: days"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "noValue",
+                "value": "\u2014"
+              }
+            ]
           }
         ]
       },
@@ -2749,9 +3003,27 @@
           "refId": "A",
           "instant": true,
           "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "clamp_min((skupper_image_health_downgrade_timestamp_seconds{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-system-controller-rhel9\",tag=~\"$tag\"} - time()) / 86400, 0)",
+          "legendFormat": "",
+          "refId": "B",
+          "instant": true,
+          "format": "table"
         }
       ],
       "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "tag",
+            "mode": "outerTabular"
+          }
+        },
         {
           "id": "sortBy",
           "options": {
@@ -2796,7 +3068,8 @@
                 "cve_id",
                 "package",
                 "severity",
-                "tag"
+                "tag",
+                "Value #B"
               ]
             }
           }
@@ -2808,17 +3081,20 @@
               "cve_id": "CVE",
               "package": "Package",
               "severity": "Severity",
-              "tag": "Tag"
+              "tag": "Tag",
+              "Value #B": "Downgrade in"
             },
             "indexByName": {
               "cve_id": 0,
               "package": 1,
               "severity": 2,
-              "tag": 3
+              "tag": 3,
+              "Value #B": 4
             }
           }
         }
-      ]
+      ],
+      "description": "Downgrade in = days left until Red Hat's Container Health Index lowers this tag's grade (0 = due at the next scan, \u2014 = grade cannot get worse)."
     }
   ],
   "refresh": "1m",

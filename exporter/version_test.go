@@ -65,3 +65,27 @@ func TestHealthGradeValue(t *testing.T) {
 		t.Error("no grades must give 0")
 	}
 }
+
+func TestNextDowngradeTime(t *testing.T) {
+	grades := []rhFreshness{
+		{Grade: "C", StartDate: "2026-12-10T00:00:00+00:00", EndDate: "2027-02-08T00:00:00+00:00"},
+		{Grade: "D", StartDate: "2027-02-08T00:00:00+00:00", EndDate: "2027-11-10T00:00:00+00:00"},
+		{Grade: "F", StartDate: "2027-11-10T00:00:00+00:00"},
+	}
+	at := func(s string) time.Time { v, _ := time.Parse(time.RFC3339, s); return v }
+	if got, ok := nextDowngradeTime(grades, at("2026-12-15T00:00:00Z")); !ok || got != float64(at("2027-02-08T00:00:00Z").Unix()) {
+		t.Errorf("in C: got %v,%v want the C/D boundary", got, ok)
+	}
+	if got, ok := nextDowngradeTime(grades, at("2027-02-08T00:00:00Z")); !ok || got != float64(at("2027-11-10T00:00:00Z").Unix()) {
+		t.Errorf("boundary belongs to D: got %v,%v want the D/F boundary", got, ok)
+	}
+	if _, ok := nextDowngradeTime(grades, at("2030-01-01T00:00:00Z")); ok {
+		t.Error("open-ended F has no downgrade")
+	}
+	if _, ok := nextDowngradeTime(grades, at("2026-01-01T00:00:00Z")); ok {
+		t.Error("before the first period has no downgrade")
+	}
+	if _, ok := nextDowngradeTime(nil, time.Now()); ok {
+		t.Error("no grades has no downgrade")
+	}
+}

@@ -44,6 +44,26 @@ Open Grafana → **Dashboards → Skupper → Skupper CVE Dashboard**.
 
 > Change the Grafana admin password after first login via **Profile → Change password**.
 
+## HTML / PDF report
+
+[`report/app.py`](report/app.py) serves the same information as the Grafana dashboard as an HTML page with a **Download PDF** button. All data is queried from Prometheus when the page is requested.
+
+```bash
+make report   # creates report/.venv on first run; override Prometheus with PROMETHEUS_URL=...
+```
+
+| URL | Description |
+|-----|-------------|
+| http://127.0.0.1:8080/report | HTML report (add `?tag=2.2.2&tag=2.2.1` to filter by tag, like the dashboard's Tag variable) |
+| http://127.0.0.1:8080/report.pdf | The same report as a PDF download |
+
+Rendering a PDF of every tag is slow (tens of thousands of CVE rows); use `?tag=` to keep it small. WeasyPrint needs the pango system library (see the [WeasyPrint install docs](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html)).
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `PROMETHEUS_URL` | `http://prometheus:9090` | Prometheus base URL |
+| `LISTEN_ADDR` | `127.0.0.1:8080` | Report listen address |
+
 ## Scan schedule
 
 The exporter scans once at start-up and then once every 24 hours. The metrics endpoint is available immediately; metrics appear once the first scan finishes.
@@ -98,6 +118,9 @@ By default the following images are monitored under `quay.io/skupper`:
 | `skupper_image_last_scan_timestamp_seconds` | `registry`, `image`, `tag` | Unix timestamp of the last successful scan |
 | `skupper_image_latest` | `registry`, `image`, `tag` | Marks the highest release tag of each image in each registry (value = 1); the dashboard overview uses the quay.io ones |
 | `skupper_image_health_grade` | `registry`, `image`, `tag` | Red Hat Container Health Index grade of a catalog image: A=1 … F=6, 0 if unknown (downstream only) |
+| `skupper_image_health_downgrade_timestamp_seconds` | `registry`, `image`, `tag` | Unix timestamp at which the Container Health Index grade of a catalog image next drops to a lower grade (downstream only; absent for grade F, which cannot get worse) |
+
+The **Downgrade in** column of the downstream tables (dashboard and report) is `(that timestamp - now)` in days, so it shows how long is left before Red Hat lowers the tag's grade. `0 days` means the downgrade is due at the next Red Hat catalog refresh; `—` means the grade cannot get worse. Grades are described in the [Container Health Index](https://access.redhat.com/articles/2803031).
 
 Example PromQL queries:
 
@@ -122,6 +145,7 @@ skupper_image_last_scan_timestamp_seconds
 | `make scan`  | Trigger an extra CVE scan outside the daily schedule |
 | `make logs`  | Follow exporter container logs                       |
 | `make deps`  | Upgrade all Go dependencies to latest + `go mod tidy`|
+| `make report`| Run the HTML/PDF report server on port 8080          |
 
 ## Project structure
 

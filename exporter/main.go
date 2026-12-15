@@ -49,6 +49,14 @@ var (
 		[]string{"registry", "image", "tag"},
 	)
 
+	imageDowngradeVec = prometheus.NewGaugeVec(
+		prometheus.GaugeOpts{
+			Name: "skupper_image_health_downgrade_timestamp_seconds",
+			Help: "Unix timestamp at which the Red Hat Container Health Index grade of a catalog image next drops to a lower grade (downstream only; absent when the grade cannot get worse).",
+		},
+		[]string{"registry", "image", "tag"},
+	)
+
 	imageLastScanVec = prometheus.NewGaugeVec(
 		prometheus.GaugeOpts{
 			Name: "skupper_image_last_scan_timestamp_seconds",
@@ -59,7 +67,7 @@ var (
 )
 
 func init() {
-	prometheus.MustRegister(cveTotalVec, cveInfoVec, imageLastScanVec, imageLatestVec, imageHealthVec)
+	prometheus.MustRegister(cveTotalVec, cveInfoVec, imageDowngradeVec, imageLastScanVec, imageLatestVec, imageHealthVec)
 }
 
 // ---------------------------------------------------------------------------

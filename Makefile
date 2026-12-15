@@ -1,6 +1,7 @@
-.PHONY: help up down build scan logs deps
+.PHONY: help up down build scan logs deps report
 
 EXPORTER_URL ?= http://127.0.0.1:9090
+PROMETHEUS_URL ?= http://127.0.0.1:9091
 
 help: ## Show this help
 	@awk 'BEGIN {FS = ":.*##"} /^[a-zA-Z_-]+:.*##/ {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -25,3 +26,8 @@ logs: ## Follow exporter logs
 
 deps: ## Upgrade all Go dependencies to their latest versions and tidy
 	cd exporter && go get -u ./... && go mod tidy
+
+report: ## Run the HTML/PDF report server on http://127.0.0.1:8080/report (installs deps on first run)
+	cd report && { [ -d .venv ] || python3 -m venv .venv; } \
+		&& .venv/bin/pip install -q -r requirements.txt \
+		&& PROMETHEUS_URL=$(PROMETHEUS_URL) .venv/bin/python app.py

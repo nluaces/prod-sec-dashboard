@@ -64,6 +64,24 @@ type rhImage struct {
 	Grades []rhFreshness
 }
 
+// nextDowngradeTime returns the Unix time at which the grade in effect at now
+// ends and the image drops to a lower grade. ok is false when no grade applies
+// or the current grade is open-ended (F cannot get worse).
+func nextDowngradeTime(grades []rhFreshness, now time.Time) (ts float64, ok bool) {
+	for _, g := range grades {
+		start, err := time.Parse(time.RFC3339, g.StartDate)
+		if err != nil || now.Before(start) || g.EndDate == "" {
+			continue
+		}
+		end, err := time.Parse(time.RFC3339, g.EndDate)
+		if err != nil || !now.Before(end) {
+			continue
+		}
+		return float64(end.Unix()), true
+	}
+	return 0, false
+}
+
 // healthGradeValue returns the Container Health Index grade in effect at now
 // as a number: A=1, B=2, ... F=6; 0 when no grade applies.
 func healthGradeValue(grades []rhFreshness, now time.Time) float64 {
@@ -201,6 +219,9 @@ func collectRHCatalogMetrics(client *rhCatalogClient, images []string) {
 		now := time.Now()
 		for _, img := range imgs {
 			series.gauge(imageHealthVec, "catalog.redhat.com", image, img.Tag).Set(healthGradeValue(img.Grades, now))
+			if ts, ok := nextDowngradeTime(img.Grades, now); ok {
+				series.gauge(imageDowngradeVec, "catalog.redhat.com", image, img.Tag).Set(ts)
+			}
 			collectRHCatalogImage(client, image, img.Tag, img.ID)
 		}
 	}

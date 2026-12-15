@@ -18,3 +18,7 @@ Thumbs.db
 
 # Grafana local data
 grafana/data/
+
+# Python
+__pycache__/
+*.pyc
