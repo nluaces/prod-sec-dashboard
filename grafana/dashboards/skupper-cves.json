@@ -1133,69 +1133,6 @@
                 "value": 200
               }
             ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Health Index"
-            },
-            "properties": [
-              {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "0": {
-                        "text": "N/A",
-                        "color": "text",
-                        "index": 0
-                      },
-                      "1": {
-                        "text": "A",
-                        "color": "green",
-                        "index": 1
-                      },
-                      "2": {
-                        "text": "B",
-                        "color": "green",
-                        "index": 2
-                      },
-                      "3": {
-                        "text": "C",
-                        "color": "yellow",
-                        "index": 3
-                      },
-                      "4": {
-                        "text": "D",
-                        "color": "orange",
-                        "index": 4
-                      },
-                      "5": {
-                        "text": "E",
-                        "color": "red",
-                        "index": 5
-                      },
-                      "6": {
-                        "text": "F",
-                        "color": "red",
-                        "index": 6
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background"
-                }
-              },
-              {
-                "id": "custom.width",
-                "value": 110
-              }
-            ]
           }
         ]
       },
@@ -1217,7 +1154,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-router-rhel9\",tag=~\"$tag\"} * on(registry,image,tag) group_left() skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-router-rhel9\"}",
+          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-router-rhel9\",tag=~\"$tag\"}",
           "legendFormat": "",
           "refId": "A",
           "instant": true,
@@ -1269,8 +1206,7 @@
                 "cve_id",
                 "package",
                 "severity",
-                "tag",
-                "Value"
+                "tag"
               ]
             }
           }
@@ -1282,15 +1218,13 @@
               "cve_id": "CVE",
               "package": "Package",
               "severity": "Severity",
-              "tag": "Tag",
-              "Value": "Health Index"
+              "tag": "Tag"
             },
             "indexByName": {
               "cve_id": 0,
               "package": 1,
               "severity": 2,
-              "tag": 3,
-              "Value": 4
+              "tag": 3
             }
           }
         }
@@ -1517,69 +1451,6 @@
                 "value": 200
               }
             ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Health Index"
-            },
-            "properties": [
-              {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "0": {
-                        "text": "N/A",
-                        "color": "text",
-                        "index": 0
-                      },
-                      "1": {
-                        "text": "A",
-                        "color": "green",
-                        "index": 1
-                      },
-                      "2": {
-                        "text": "B",
-                        "color": "green",
-                        "index": 2
-                      },
-                      "3": {
-                        "text": "C",
-                        "color": "yellow",
-                        "index": 3
-                      },
-                      "4": {
-                        "text": "D",
-                        "color": "orange",
-                        "index": 4
-                      },
-                      "5": {
-                        "text": "E",
-                        "color": "red",
-                        "index": 5
-                      },
-                      "6": {
-                        "text": "F",
-                        "color": "red",
-                        "index": 6
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background"
-                }
-              },
-              {
-                "id": "custom.width",
-                "value": 110
-              }
-            ]
           }
         ]
       },
@@ -1601,7 +1472,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-controller-rhel9\",tag=~\"$tag\"} * on(registry,image,tag) group_left() skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-controller-rhel9\"}",
+          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-controller-rhel9\",tag=~\"$tag\"}",
           "legendFormat": "",
           "refId": "A",
           "instant": true,
@@ -1653,8 +1524,7 @@
                 "cve_id",
                 "package",
                 "severity",
-                "tag",
-                "Value"
+                "tag"
               ]
             }
           }
@@ -1666,15 +1536,13 @@
               "cve_id": "CVE",
               "package": "Package",
               "severity": "Severity",
-              "tag": "Tag",
-              "Value": "Health Index"
+              "tag": "Tag"
             },
             "indexByName": {
               "cve_id": 0,
               "package": 1,
               "severity": 2,
-              "tag": 3,
-              "Value": 4
+              "tag": 3
             }
           }
         }
@@ -1901,69 +1769,6 @@
                 "value": 200
               }
             ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Health Index"
-            },
-            "properties": [
-              {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "0": {
-                        "text": "N/A",
-                        "color": "text",
-                        "index": 0
-                      },
-                      "1": {
-                        "text": "A",
-                        "color": "green",
-                        "index": 1
-                      },
-                      "2": {
-                        "text": "B",
-                        "color": "green",
-                        "index": 2
-                      },
-                      "3": {
-                        "text": "C",
-                        "color": "yellow",
-                        "index": 3
-                      },
-                      "4": {
-                        "text": "D",
-                        "color": "orange",
-                        "index": 4
-                      },
-                      "5": {
-                        "text": "E",
-                        "color": "red",
-                        "index": 5
-                      },
-                      "6": {
-                        "text": "F",
-                        "color": "red",
-                        "index": 6
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background"
-                }
-              },
-              {
-                "id": "custom.width",
-                "value": 110
-              }
-            ]
           }
         ]
       },
@@ -1985,7 +1790,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-kube-adaptor-rhel9\",tag=~\"$tag\"} * on(registry,image,tag) group_left() skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-kube-adaptor-rhel9\"}",
+          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-kube-adaptor-rhel9\",tag=~\"$tag\"}",
           "legendFormat": "",
           "refId": "A",
           "instant": true,
@@ -2037,8 +1842,7 @@
                 "cve_id",
                 "package",
                 "severity",
-                "tag",
-                "Value"
+                "tag"
               ]
             }
           }
@@ -2050,15 +1854,13 @@
               "cve_id": "CVE",
               "package": "Package",
               "severity": "Severity",
-              "tag": "Tag",
-              "Value": "Health Index"
+              "tag": "Tag"
             },
             "indexByName": {
               "cve_id": 0,
               "package": 1,
               "severity": 2,
-              "tag": 3,
-              "Value": 4
+              "tag": 3
             }
           }
         }
@@ -2285,69 +2087,6 @@
                 "value": 200
               }
             ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Health Index"
-            },
-            "properties": [
-              {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "0": {
-                        "text": "N/A",
-                        "color": "text",
-                        "index": 0
-                      },
-                      "1": {
-                        "text": "A",
-                        "color": "green",
-                        "index": 1
-                      },
-                      "2": {
-                        "text": "B",
-                        "color": "green",
-                        "index": 2
-                      },
-                      "3": {
-                        "text": "C",
-                        "color": "yellow",
-                        "index": 3
-                      },
-                      "4": {
-                        "text": "D",
-                        "color": "orange",
-                        "index": 4
-                      },
-                      "5": {
-                        "text": "E",
-                        "color": "red",
-                        "index": 5
-                      },
-                      "6": {
-                        "text": "F",
-                        "color": "red",
-                        "index": 6
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background"
-                }
-              },
-              {
-                "id": "custom.width",
-                "value": 110
-              }
-            ]
           }
         ]
       },
@@ -2369,7 +2108,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-network-observer-rhel9\",tag=~\"$tag\"} * on(registry,image,tag) group_left() skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-network-observer-rhel9\"}",
+          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-network-observer-rhel9\",tag=~\"$tag\"}",
           "legendFormat": "",
           "refId": "A",
           "instant": true,
@@ -2421,8 +2160,7 @@
                 "cve_id",
                 "package",
                 "severity",
-                "tag",
-                "Value"
+                "tag"
               ]
             }
           }
@@ -2434,15 +2172,13 @@
               "cve_id": "CVE",
               "package": "Package",
               "severity": "Severity",
-              "tag": "Tag",
-              "Value": "Health Index"
+              "tag": "Tag"
             },
             "indexByName": {
               "cve_id": 0,
               "package": 1,
               "severity": 2,
-              "tag": 3,
-              "Value": 4
+              "tag": 3
             }
           }
         }
@@ -2669,69 +2405,6 @@
                 "value": 200
               }
             ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Health Index"
-            },
-            "properties": [
-              {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "0": {
-                        "text": "N/A",
-                        "color": "text",
-                        "index": 0
-                      },
-                      "1": {
-                        "text": "A",
-                        "color": "green",
-                        "index": 1
-                      },
-                      "2": {
-                        "text": "B",
-                        "color": "green",
-                        "index": 2
-                      },
-                      "3": {
-                        "text": "C",
-                        "color": "yellow",
-                        "index": 3
-                      },
-                      "4": {
-                        "text": "D",
-                        "color": "orange",
-                        "index": 4
-                      },
-                      "5": {
-                        "text": "E",
-                        "color": "red",
-                        "index": 5
-                      },
-                      "6": {
-                        "text": "F",
-                        "color": "red",
-                        "index": 6
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background"
-                }
-              },
-              {
-                "id": "custom.width",
-                "value": 110
-              }
-            ]
           }
         ]
       },
@@ -2753,7 +2426,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-cli-rhel9\",tag=~\"$tag\"} * on(registry,image,tag) group_left() skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-cli-rhel9\"}",
+          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-cli-rhel9\",tag=~\"$tag\"}",
           "legendFormat": "",
           "refId": "A",
           "instant": true,
@@ -2805,8 +2478,7 @@
                 "cve_id",
                 "package",
                 "severity",
-                "tag",
-                "Value"
+                "tag"
               ]
             }
           }
@@ -2818,15 +2490,13 @@
               "cve_id": "CVE",
               "package": "Package",
               "severity": "Severity",
-              "tag": "Tag",
-              "Value": "Health Index"
+              "tag": "Tag"
             },
             "indexByName": {
               "cve_id": 0,
               "package": 1,
               "severity": 2,
-              "tag": 3,
-              "Value": 4
+              "tag": 3
             }
           }
         }
@@ -3053,69 +2723,6 @@
                 "value": 200
               }
             ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Health Index"
-            },
-            "properties": [
-              {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "0": {
-                        "text": "N/A",
-                        "color": "text",
-                        "index": 0
-                      },
-                      "1": {
-                        "text": "A",
-                        "color": "green",
-                        "index": 1
-                      },
-                      "2": {
-                        "text": "B",
-                        "color": "green",
-                        "index": 2
-                      },
-                      "3": {
-                        "text": "C",
-                        "color": "yellow",
-                        "index": 3
-                      },
-                      "4": {
-                        "text": "D",
-                        "color": "orange",
-                        "index": 4
-                      },
-                      "5": {
-                        "text": "E",
-                        "color": "red",
-                        "index": 5
-                      },
-                      "6": {
-                        "text": "F",
-                        "color": "red",
-                        "index": 6
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background"
-                }
-              },
-              {
-                "id": "custom.width",
-                "value": 110
-              }
-            ]
           }
         ]
       },
@@ -3137,7 +2744,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-system-controller-rhel9\",tag=~\"$tag\"} * on(registry,image,tag) group_left() skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-system-controller-rhel9\"}",
+          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-system-controller-rhel9\",tag=~\"$tag\"}",
           "legendFormat": "",
           "refId": "A",
           "instant": true,
@@ -3189,8 +2796,7 @@
                 "cve_id",
                 "package",
                 "severity",
-                "tag",
-                "Value"
+                "tag"
               ]
             }
           }
@@ -3202,15 +2808,13 @@
               "cve_id": "CVE",
               "package": "Package",
               "severity": "Severity",
-              "tag": "Tag",
-              "Value": "Health Index"
+              "tag": "Tag"
             },
             "indexByName": {
               "cve_id": 0,
               "package": 1,
               "severity": 2,
-              "tag": 3,
-              "Value": 4
+              "tag": 3
             }
           }
         }
