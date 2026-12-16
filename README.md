@@ -177,10 +177,3 @@ prod-sec-dashboard/
 make down
 ```
 
-## Security notes
-
-- `.env` is listed in `.gitignore` — never commit it
-- All services bind to `127.0.0.1` only — not exposed on the network
-- The exporter container runs as `nobody` (non-root) on a `scratch` image
-- All outbound API calls use HTTPS
-- No secrets are logged
