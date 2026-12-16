@@ -19,7 +19,7 @@ import sys
 import threading
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, urlencode, urlsplit
+from urllib.parse import parse_qs, quote, urlencode, urlsplit
 
 import requests
 
@@ -30,6 +30,9 @@ MAX_TAG_PARAMS = 200
 
 UPSTREAM = "quay.io"
 DOWNSTREAM = "catalog.redhat.com"
+
+# Downstream CVEs link to Red Hat Bugzilla, which accepts the CVE id as a bug alias.
+BUGZILLA_BUG_URL = "https://bugzilla.redhat.com/show_bug.cgi?id="
 
 SEVERITIES = ["Critical", "High", "Medium", "Low", "Unknown"]
 
@@ -209,6 +212,7 @@ th { text-align: left; background: #e0e0e0; padding: 3px 6px; }
 td { padding: 2px 6px; border-bottom: 1px solid #e0e0e0; }
 tr { break-inside: avoid; }
 .sev { font-weight: bold; }
+a { color: #0f62fe; }
 .actions { display: flex; gap: 12px; align-items: center; margin: 12px 0; }
 .btn { background: #0f62fe; color: #fff; padding: 8px 16px; text-decoration: none; border-radius: 2px; font-weight: bold; }
 details { margin: 8px 0; }
@@ -242,6 +246,13 @@ def fmt_downgrade(days):
     return "—" if days is None else f"{days:.0f} days"
 
 
+def bugzilla_link(cve_id):
+    """CVE id as a link to its Red Hat Bugzilla bug (Bugzilla resolves the CVE
+    alias to the bug)."""
+    return (f'<a href="{esc(BUGZILLA_BUG_URL + quote(cve_id, safe=""))}">'
+            f"{esc(cve_id)}</a>")
+
+
 def render_table(title, rows, downgrade=False):
     out = [f"<h3>{esc(title)}</h3>"]
     if not rows:
@@ -251,7 +262,8 @@ def render_table(title, rows, downgrade=False):
     out.append(f"<table><thead><tr><th>Tag</th><th>CVE</th><th>Severity</th><th>Package</th>{extra}</tr></thead><tbody>")
     for r in rows:
         cell = f"<td>{esc(fmt_downgrade(r.get('downgrade_days')))}</td>" if downgrade else ""
-        out.append(f"<tr><td>{esc(r['tag'])}</td><td>{esc(r['cve_id'])}</td>"
+        cve = bugzilla_link(r["cve_id"]) if downgrade else esc(r["cve_id"])
+        out.append(f"<tr><td>{esc(r['tag'])}</td><td>{cve}</td>"
                    f"<td class=\"sev\">{esc(r['severity'])}</td><td>{esc(r['package'])}</td>{cell}</tr>")
     out.append("</tbody></table>")
     return "".join(out)
