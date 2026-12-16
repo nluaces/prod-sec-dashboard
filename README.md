@@ -56,6 +56,7 @@ make report   # builds and starts the report container (also started by `make up
 |-----|-------------|
 | http://127.0.0.1:8080/report | HTML report (add `?tag=2.2.2&tag=2.2.1` to filter by tag, like the dashboard's Tag variable) |
 | http://127.0.0.1:8080/report.pdf | The same report as a PDF download |
+| http://127.0.0.1:8081/report | Same report through the nginx reverse proxy (config in [`nginx/nginx.conf`](nginx/nginx.conf); GET only, 300 s read timeout for large PDFs) |
 
 Rendering a PDF of every tag is slow (tens of thousands of CVE rows); use `?tag=` to keep it small. The container image bundles Python, WeasyPrint and its pango dependency, so nothing needs installing on the host.
 
