@@ -49,7 +49,7 @@ Open Grafana → **Dashboards → Skupper → Skupper CVE Dashboard**.
 [`report/app.py`](report/app.py) serves the same information as the Grafana dashboard as an HTML page with a **Download PDF** button. All data is queried from Prometheus when the page is requested.
 
 ```bash
-make report   # creates report/.venv on first run; override Prometheus with PROMETHEUS_URL=...
+make report   # builds and starts the report container (also started by `make up`)
 ```
 
 | URL | Description |
@@ -57,11 +57,11 @@ make report   # creates report/.venv on first run; override Prometheus with PROM
 | http://127.0.0.1:8080/report | HTML report (add `?tag=2.2.2&tag=2.2.1` to filter by tag, like the dashboard's Tag variable) |
 | http://127.0.0.1:8080/report.pdf | The same report as a PDF download |
 
-Rendering a PDF of every tag is slow (tens of thousands of CVE rows); use `?tag=` to keep it small. WeasyPrint needs the pango system library (see the [WeasyPrint install docs](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html)).
+Rendering a PDF of every tag is slow (tens of thousands of CVE rows); use `?tag=` to keep it small. The container image bundles Python, WeasyPrint and its pango dependency, so nothing needs installing on the host.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `PROMETHEUS_URL` | `http://prometheus:9090` | Prometheus base URL |
+| `PROMETHEUS_URL` | `http://prometheus:9090` | Prometheus base URL (set in `docker-compose.yml`) |
 | `LISTEN_ADDR` | `127.0.0.1:8080` | Report listen address |
 
 ## Scan schedule
@@ -145,7 +145,7 @@ skupper_image_last_scan_timestamp_seconds
 | `make scan`  | Trigger an extra CVE scan outside the daily schedule |
 | `make logs`  | Follow exporter container logs                       |
 | `make deps`  | Upgrade all Go dependencies to latest + `go mod tidy`|
-| `make report`| Run the HTML/PDF report server on port 8080          |
+| `make report`| Build and start the HTML/PDF report container (port 8080) |
 
 ## Project structure
 

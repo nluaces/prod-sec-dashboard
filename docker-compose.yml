@@ -26,6 +26,26 @@ services:
       - "--web.listen-address=0.0.0.0:9090"
     restart: unless-stopped
 
+  report:
+    build:
+      context: ./report
+      dockerfile: Dockerfile
+    environment:
+      - PROMETHEUS_URL=http://prometheus:9090
+      # Bind to all interfaces inside the container — Docker's port mapping
+      # (127.0.0.1:8080->8080/tcp) restricts external access to localhost only.
+      - LISTEN_ADDR=0.0.0.0:8080
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
   grafana:
     image: docker.io/grafana/grafana:13.1.4
     environment:
