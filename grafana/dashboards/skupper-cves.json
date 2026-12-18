@@ -33,7 +33,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -83,7 +83,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
           "expr": "count(count by (cve_id)(skupper_cve_info{registry=\"quay.io\",severity=\"Critical\"} and on(registry,image,tag) skupper_image_latest{registry=\"quay.io\"})) or vector(0)",
           "legendFormat": "Critical",
@@ -95,7 +95,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -145,7 +145,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
           "expr": "count(count by (cve_id)(skupper_cve_info{registry=\"quay.io\",severity=\"High\"} and on(registry,image,tag) skupper_image_latest{registry=\"quay.io\"})) or vector(0)",
           "legendFormat": "High",
@@ -157,7 +157,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -203,7 +203,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
           "expr": "count(count by (cve_id)(skupper_cve_info{registry=\"quay.io\",severity=\"Medium\"} and on(registry,image,tag) skupper_image_latest{registry=\"quay.io\"})) or vector(0)",
           "legendFormat": "Medium",
@@ -215,7 +215,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -257,7 +257,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
           "expr": "count(count by (cve_id)(skupper_cve_info{registry=\"quay.io\",severity=\"Low\"} and on(registry,image,tag) skupper_image_latest{registry=\"quay.io\"})) or vector(0)",
           "legendFormat": "Low",
@@ -269,7 +269,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -315,7 +315,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
           "expr": "count(count by (cve_id)(skupper_cve_info{registry=\"quay.io\",severity=\"Unknown\"} and on(registry,image,tag) skupper_image_latest{registry=\"quay.io\"})) or vector(0)",
           "legendFormat": "Unknown",
@@ -339,7 +339,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "id": 151,
       "type": "stat",
@@ -423,7 +423,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
           "expr": "skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-router-rhel9\"} and on(registry,image,tag) skupper_image_latest{registry=\"catalog.redhat.com\"}",
           "legendFormat": "{{tag}}",
@@ -435,7 +435,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "id": 152,
       "type": "stat",
@@ -519,7 +519,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
           "expr": "skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-controller-rhel9\"} and on(registry,image,tag) skupper_image_latest{registry=\"catalog.redhat.com\"}",
           "legendFormat": "{{tag}}",
@@ -531,7 +531,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "id": 153,
       "type": "stat",
@@ -615,7 +615,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
           "expr": "skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-kube-adaptor-rhel9\"} and on(registry,image,tag) skupper_image_latest{registry=\"catalog.redhat.com\"}",
           "legendFormat": "{{tag}}",
@@ -627,7 +627,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "id": 154,
       "type": "stat",
@@ -711,7 +711,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
           "expr": "skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-network-observer-rhel9\"} and on(registry,image,tag) skupper_image_latest{registry=\"catalog.redhat.com\"}",
           "legendFormat": "{{tag}}",
@@ -723,7 +723,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "id": 155,
       "type": "stat",
@@ -807,7 +807,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
           "expr": "skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-cli-rhel9\"} and on(registry,image,tag) skupper_image_latest{registry=\"catalog.redhat.com\"}",
           "legendFormat": "{{tag}}",
@@ -819,7 +819,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "id": 156,
       "type": "stat",
@@ -903,7 +903,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
           "expr": "skupper_image_health_grade{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-system-controller-rhel9\"} and on(registry,image,tag) skupper_image_latest{registry=\"catalog.redhat.com\"}",
           "legendFormat": "{{tag}}",
@@ -927,7 +927,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1002,9 +1002,9 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
-          "expr": "skupper_cve_info{registry=\"quay.io\",image=\"skupper-router\",tag=~\"$tag\"}",
+          "expr": "skupper_cve_info{registry=\"quay.io\",image=\"skupper-router\"}",
           "legendFormat": "",
           "refId": "A",
           "instant": true,
@@ -1077,7 +1077,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1186,9 +1186,9 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
-          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-router-rhel9\",tag=~\"$tag\"}",
+          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-router-rhel9\"}",
           "legendFormat": "",
           "refId": "A",
           "instant": true,
@@ -1197,9 +1197,9 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
-          "expr": "clamp_min((skupper_image_health_downgrade_timestamp_seconds{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-router-rhel9\",tag=~\"$tag\"} - time()) / 86400, 0)",
+          "expr": "clamp_min((skupper_image_health_downgrade_timestamp_seconds{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-router-rhel9\"} - time()) / 86400, 0)",
           "legendFormat": "",
           "refId": "B",
           "instant": true,
@@ -1301,7 +1301,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1376,9 +1376,9 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
-          "expr": "skupper_cve_info{registry=\"quay.io\",image=\"controller\",tag=~\"$tag\"}",
+          "expr": "skupper_cve_info{registry=\"quay.io\",image=\"controller\"}",
           "legendFormat": "",
           "refId": "A",
           "instant": true,
@@ -1451,7 +1451,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1560,9 +1560,9 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
-          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-controller-rhel9\",tag=~\"$tag\"}",
+          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-controller-rhel9\"}",
           "legendFormat": "",
           "refId": "A",
           "instant": true,
@@ -1571,9 +1571,9 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
-          "expr": "clamp_min((skupper_image_health_downgrade_timestamp_seconds{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-controller-rhel9\",tag=~\"$tag\"} - time()) / 86400, 0)",
+          "expr": "clamp_min((skupper_image_health_downgrade_timestamp_seconds{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-controller-rhel9\"} - time()) / 86400, 0)",
           "legendFormat": "",
           "refId": "B",
           "instant": true,
@@ -1675,7 +1675,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1750,9 +1750,9 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
-          "expr": "skupper_cve_info{registry=\"quay.io\",image=\"kube-adaptor\",tag=~\"$tag\"}",
+          "expr": "skupper_cve_info{registry=\"quay.io\",image=\"kube-adaptor\"}",
           "legendFormat": "",
           "refId": "A",
           "instant": true,
@@ -1825,7 +1825,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1934,9 +1934,9 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
-          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-kube-adaptor-rhel9\",tag=~\"$tag\"}",
+          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-kube-adaptor-rhel9\"}",
           "legendFormat": "",
           "refId": "A",
           "instant": true,
@@ -1945,9 +1945,9 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
-          "expr": "clamp_min((skupper_image_health_downgrade_timestamp_seconds{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-kube-adaptor-rhel9\",tag=~\"$tag\"} - time()) / 86400, 0)",
+          "expr": "clamp_min((skupper_image_health_downgrade_timestamp_seconds{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-kube-adaptor-rhel9\"} - time()) / 86400, 0)",
           "legendFormat": "",
           "refId": "B",
           "instant": true,
@@ -2049,7 +2049,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2124,9 +2124,9 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
-          "expr": "skupper_cve_info{registry=\"quay.io\",image=\"network-observer\",tag=~\"$tag\"}",
+          "expr": "skupper_cve_info{registry=\"quay.io\",image=\"network-observer\"}",
           "legendFormat": "",
           "refId": "A",
           "instant": true,
@@ -2199,7 +2199,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2308,9 +2308,9 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
-          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-network-observer-rhel9\",tag=~\"$tag\"}",
+          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-network-observer-rhel9\"}",
           "legendFormat": "",
           "refId": "A",
           "instant": true,
@@ -2319,9 +2319,9 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
-          "expr": "clamp_min((skupper_image_health_downgrade_timestamp_seconds{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-network-observer-rhel9\",tag=~\"$tag\"} - time()) / 86400, 0)",
+          "expr": "clamp_min((skupper_image_health_downgrade_timestamp_seconds{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-network-observer-rhel9\"} - time()) / 86400, 0)",
           "legendFormat": "",
           "refId": "B",
           "instant": true,
@@ -2423,7 +2423,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2498,9 +2498,9 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
-          "expr": "skupper_cve_info{registry=\"quay.io\",image=\"cli\",tag=~\"$tag\"}",
+          "expr": "skupper_cve_info{registry=\"quay.io\",image=\"cli\"}",
           "legendFormat": "",
           "refId": "A",
           "instant": true,
@@ -2573,7 +2573,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2682,9 +2682,9 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
-          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-cli-rhel9\",tag=~\"$tag\"}",
+          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-cli-rhel9\"}",
           "legendFormat": "",
           "refId": "A",
           "instant": true,
@@ -2693,9 +2693,9 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
-          "expr": "clamp_min((skupper_image_health_downgrade_timestamp_seconds{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-cli-rhel9\",tag=~\"$tag\"} - time()) / 86400, 0)",
+          "expr": "clamp_min((skupper_image_health_downgrade_timestamp_seconds{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-cli-rhel9\"} - time()) / 86400, 0)",
           "legendFormat": "",
           "refId": "B",
           "instant": true,
@@ -2797,7 +2797,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2872,9 +2872,9 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
-          "expr": "skupper_cve_info{registry=\"quay.io\",image=\"system-controller\",tag=~\"$tag\"}",
+          "expr": "skupper_cve_info{registry=\"quay.io\",image=\"system-controller\"}",
           "legendFormat": "",
           "refId": "A",
           "instant": true,
@@ -2947,7 +2947,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -3056,9 +3056,9 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
-          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-system-controller-rhel9\",tag=~\"$tag\"}",
+          "expr": "skupper_cve_info{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-system-controller-rhel9\"}",
           "legendFormat": "",
           "refId": "A",
           "instant": true,
@@ -3067,9 +3067,9 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "prometheus"
           },
-          "expr": "clamp_min((skupper_image_health_downgrade_timestamp_seconds{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-system-controller-rhel9\",tag=~\"$tag\"} - time()) / 86400, 0)",
+          "expr": "clamp_min((skupper_image_health_downgrade_timestamp_seconds{registry=\"catalog.redhat.com\",image=\"service-interconnect/skupper-system-controller-rhel9\"} - time()) / 86400, 0)",
           "legendFormat": "",
           "refId": "B",
           "instant": true,
@@ -3165,38 +3165,7 @@
     "cve"
   ],
   "templating": {
-    "list": [
-      {
-        "current": {},
-        "hide": 0,
-        "includeAll": false,
-        "name": "DS_PROMETHEUS",
-        "options": [],
-        "query": "prometheus",
-        "refresh": 1,
-        "type": "datasource"
-      },
-      {
-        "datasource": {
-          "type": "prometheus",
-          "uid": "${DS_PROMETHEUS}"
-        },
-        "definition": "label_values(skupper_cve_total, tag)",
-        "hide": 0,
-        "includeAll": true,
-        "allValue": ".*",
-        "multi": false,
-        "name": "tag",
-        "label": "Tag",
-        "query": {
-          "query": "label_values(skupper_cve_total, tag)",
-          "refId": "tag"
-        },
-        "refresh": 2,
-        "sort": 1,
-        "type": "query"
-      }
-    ]
+    "list": []
   },
   "time": {
     "from": "now-7d",

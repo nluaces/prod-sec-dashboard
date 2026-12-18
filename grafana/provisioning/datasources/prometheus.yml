@@ -1,7 +1,14 @@
 apiVersion: 1
 
+# Remove any previously provisioned datasource with an auto-generated uid so it
+# is re-created below with the fixed uid the dashboard references.
+deleteDatasources:
+  - name: Prometheus
+    orgId: 1
+
 datasources:
   - name: Prometheus
+    uid: prometheus
     type: prometheus
     access: proxy
     url: http://prometheus:9090
